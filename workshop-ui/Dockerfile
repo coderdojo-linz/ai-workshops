@@ -15,7 +15,10 @@ WORKDIR /app
 COPY --from=deps /app/node_modules ./node_modules
 COPY . .
 
-RUN npm run build \
+# Some modules need these variables to be set while Next.js collects page data.
+# The placeholders exist only for this command. Real values come from the
+# hosting environment at runtime (e.g. Azure Web App application settings).
+RUN STORAGE_ACCOUNT=buildplaceholder AZURE_ENDPOINT=https://buildplaceholder.invalid npm run build \
     && node build-utils/hash-data-files.js .next/standalone/prompts
 
 # Production image, copy all the files and run next
