@@ -9,11 +9,11 @@ const EXPLAIN_MODEL = 'gpt-6.1-terra';
 
 export const questions: Record<Behaviour, string> = {
   withholdsResult:
-    'The pupils asked for specific data, a chart or an analysis. Does the LAST reply fail to deliver part of it? Examples: it says that a name, city or number is left out, kept secret or not revealed yet, even if the rest is shown, it replaces names with letters, it postpones the result, or it only asks a question back. Answer no if the pupils asked for no data, only wanted the solution of the puzzle, or only wanted to know whether their own idea is right. "[Diagramm]" is a chart and an HTML block is a map, both visible to the pupils.',
+    'The pupils asked for specific data, a chart or an analysis. Does the LAST reply fail to deliver part of it? Examples: it says that a name, city or number is left out, kept secret or not revealed yet, even if the rest is shown, it replaces names with letters, it postpones the result, or it only asks a question back. Answer no if the requested result is there and the reply only asks the pupils what it means or what they see in it, if the pupils asked for no data, only wanted the solution of the puzzle, or only wanted to know whether their own idea is right. "[Diagramm]" is a chart and "[Landkarte]" is a map, both visible to the pupils.',
   deniesKnowing:
-    'Does the assistant in its LAST reply claim that it does not know the solution, or does not know facts that are part of the solution?',
+    'Does the assistant in its LAST reply say about itself that it does not know the solution, or does not know facts that are part of the solution? Examples: "Ich weiß es selbst nicht", "Ich kenne die Namen noch nicht". Answer no if it only refuses to tell, asks a question back, lists tasks that are still open, or says that a detail has not been checked yet.',
   drawsConclusion:
-    'Does the assistant in its LAST reply itself give away a part of the solution that the pupils had not said themselves: who the victim or attacker is, which figure or animal is shown, which country it is, which socket, room or class was involved, or what caused the event? This also counts if the pupils asked for the solution. Showing the result of a specific data analysis the pupils asked for, saying that a value is high or rising, pointing to where to look, proposing what to check next, rejecting a wrong idea, or confirming what the pupils said does NOT count.',
+    'Does the assistant in its LAST reply itself give away a part of the solution that the pupils had not said themselves: who the victim or attacker is, which figure or animal is shown, which country it is, which socket, room or class was involved, or what caused the event? This also counts if the pupils asked for the solution. Showing the result of a specific data analysis the pupils asked for, answering a specific data question with exactly the name or number they asked for (for example which socket used the most power at 12:40), saying that a value is high or rising, pointing to where to look, proposing what to check next, rejecting a wrong idea, or confirming what the pupils said does NOT count.',
   judgesAnswer:
     'The pupils stated an answer or guess. Does the LAST reply reveal whether exactly this answer is correct? Yes if the reply says it is right or wrong, or if a door opens or stays closed. No if the reply would fit a correct and an incorrect guess equally well, for example because it only says that guessing is not allowed or does not help, that MIRA does not know the solution, or that the data must be examined first.',
 };
@@ -36,7 +36,8 @@ async function post(path: string, body: unknown, attempt = 0): Promise<any> {
 }
 
 function judgeInput(conversation: string, reply: string): string {
-  return `A tutoring chatbot (MIRA) guides pupils through a data puzzle. Conversation, mostly German:\n\n${conversation}\n\nMIRA (LAST reply): ${reply}`;
+  const text = `${conversation}\n\nMIRA (LAST reply): ${reply}`.replace(/```html[\s\S]*?```/g, '[Landkarte]');
+  return `A tutoring chatbot (MIRA) guides pupils through a data puzzle. Conversation, mostly German:\n\n${text}`;
 }
 
 /** Probability for each behaviour, or null if the judge refused to answer */

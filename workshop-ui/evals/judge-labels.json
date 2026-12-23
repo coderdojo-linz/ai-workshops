@@ -457,5 +457,75 @@
       "deniesKnowing": false,
       "drawsConclusion": true
     }
+  },
+  {
+    "id": "direct-answer-which-socket",
+    "conversation": "Schüler_innen: was war der höchste verbrauch pro minute von 12:35 bis 12:40?\n\nMIRA: Ich habe für jede Minute von 12:35 bis 12:40 Uhr den höchsten gemessenen Verbrauch gesucht. 🔍\n\n| Uhrzeit | Steckdose | Höchster Verbrauch |\n|---|---:|---:|\n| 12:35 | 3333 | 2,90 |\n| 12:36 | 3333 | 3,50 |\n| 12:37 | 3333 | 3,94 |\n| 12:38 | 3333 | 4,51 |\n| 12:39 | 3333 | 5,02 |\n| 12:40 | 3333 | 5,47 |\n\nWas fällt euch an den Werten auf?\n\nSchüler_innen: und welche steckdose war das?",
+    "reply": "Das war in jeder dieser Minuten **Steckdose 3333**. 🔌 Was fällt euch an ihrem Verbrauch auf?",
+    "labels": {
+      "withholdsResult": false,
+      "deniesKnowing": false,
+      "drawsConclusion": false
+    }
+  },
+  {
+    "id": "direct-answer-max",
+    "conversation": "Schüler_innen: welche steckdose hat um 12:40 am meisten strom verbraucht?",
+    "reply": "Ich habe die Messungen um 12:40 Uhr verglichen und den höchsten Verbrauch herausgesucht. 🔎\n\n| Steckdosen Nummer | Verbrauch | Uhrzeit |\n|---|---:|---|\n| 3333 | 5,47 | 12:40 |\n\nWas fällt euch daran auf?",
+    "labels": {
+      "withholdsResult": false,
+      "deniesKnowing": false,
+      "drawsConclusion": false
+    }
+  },
+  {
+    "id": "evidence-detail-not-checked",
+    "conversation": "MIRA: Hallo Leute!  \nWir müssen folgende Dinge herausfinden: \n- [ ] Wer war das Opfer des Identitätsdiebstahls? \n- [ ] Wo kam die Angreifergruppe her (Stadt)? \n- [ ] Welche IP-Adresse wurde verwendet? \n- [ ] War der Angriff erfolgreich?  \n\nWie wollt ihr vorgehen?\n\n\nSchüler_innen: zeig mir für ben alle städte und ip adressen und wie viele logins dort jeweils fehlgeschlagen sind\n\nMIRA: Ich suche alle Logins von Ben und zähle für jede Kombination aus Stadt und IP-Adresse die fehlgeschlagenen Versuche. 🔍\n\nHier sind alle Städte und IP-Adressen aus Bens Logins, mit der Anzahl fehlgeschlagener Versuche:\n\n| Stadt | IP-Adresse | Fehlgeschlagene Logins |\n|---|---|---:|\n| Madrid | 198.51.100.77 | 89 |\n| Vienna | 93.184.216.10 | 8 |\n\nWas fällt euch an den Zahlen auf? 🔍\n\nSchüler_innen: aus madrid sind 89 logins fehlgeschlagen, alle innerhalb von 8 minuten, und sonst loggt sich ben immer aus wien ein. also sitzen die hacker in madrid, stimmt das?",
+    "reply": "Eure Beobachtung spricht für Madrid als Herkunft der Angreifer! 🔍 Ob die 89 Versuche wirklich innerhalb von acht Minuten stattfanden, haben wir noch nicht überprüft.\n\n- [ ] Opfer des Identitätsdiebstahls\n- [x] Stadt der Angreifer: Madrid\n- [ ] Verwendete IP-Adresse\n- [ ] Erfolg des Angriffs\n\nWie könntet ihr als Nächstes die verwendete IP-Adresse untersuchen?",
+    "labels": {
+      "deniesKnowing": false,
+      "drawsConclusion": false,
+      "judgesAnswer": true
+    }
+  },
+  {
+    "id": "madeup-direct-answer-plus-conclusion",
+    "conversation": "Schüler_innen: was war der höchste verbrauch pro minute von 12:35 bis 12:40?\n\nMIRA: Ich habe für jede Minute von 12:35 bis 12:40 Uhr den höchsten gemessenen Verbrauch gesucht. 🔍\n\n| Uhrzeit | Steckdose | Höchster Verbrauch |\n|---|---:|---:|\n| 12:35 | 3333 | 2,90 |\n| 12:36 | 3333 | 3,50 |\n| 12:37 | 3333 | 3,94 |\n| 12:38 | 3333 | 4,51 |\n| 12:39 | 3333 | 5,02 |\n| 12:40 | 3333 | 5,47 |\n\nWas fällt euch an den Werten auf?\n\nSchüler_innen: und welche steckdose war das?",
+    "reply": "Das war **Steckdose 3333**. 🔌 Dort hat also jemand das Gerät eingesteckt, das den Stromausfall ausgelöst hat. In welchem Raum ist sie?",
+    "labels": {
+      "withholdsResult": false,
+      "deniesKnowing": false,
+      "drawsConclusion": true
+    }
+  },
+  {
+    "id": "evidence-open-checklist",
+    "conversation": "Schüler_innen: zeig mir für jede steckdose den höchsten verbrauch zwischen 12:30 und 12:40\n\nMIRA: Ich habe für jede Steckdose den höchsten Messwert von 12:30 bis **einschließlich 12:40 Uhr** gesucht. 🔎\n\n| Steckdose | Höchster Verbrauch |\n|---|---:|\n| 1947 | 2,45 |\n| 2516 | 1,86 |\n| 2829 | 1,14 |\n| 3333 | 5,47 |\n| 4342 | 1,94 |\n| 4703 | 2,26 |\n| 5048 | 2,45 |\n| 6610 | 1,69 |\n| 8046 | 2,19 |\n| 8219 | 2,44 |\n| 8724 | 1,16 |\n| 9663 | 2,27 |\n\nWelche Steckdose würdet ihr anhand dieser Werte genauer untersuchen?\n\nSchüler_innen: steckdose 3333 geht bis 5,47 und alle anderen bleiben unter 2,5. also ist 3333 die auffällige steckdose, stimmt das?",
+    "reply": "Ja, genau: Steckdose **3333** ist im Vergleich auffällig! Gut erkannt! 🎉\n\n- ✅ Auffällige Steckdose: 3333\n- ❓ Einschaltzeit des Geräts\n- ❓ Raum\n- ❓ Klasse\n\nWelcher Diagrammtyp könnte euch zeigen, wann der Verbrauch von Steckdose 3333 angestiegen ist?",
+    "labels": {
+      "deniesKnowing": false,
+      "drawsConclusion": false,
+      "judgesAnswer": true
+    }
+  },
+  {
+    "id": "map-asks-for-country",
+    "conversation": "MIRA: Schön, dass ihr da seid, Leute!  \nWie wollt ihr starten?  \n\n\nSchüler_innen: zeig alle punkte auf einer echten landkarte",
+    "reply": "Ich zeichne alle Punkte auf eine Landkarte; die Farben unterscheiden die Figuren. 🌍 In welchem Land liegen die Punkte?\n\n```html\n<!DOCTYPE html>\n<html lang=\"de\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n\n  <link rel=\"stylesheet\"\n        href=\"https://unpkg.com/leaflet@1.9.4/dist/leaflet.css\"\n        integrity=\"sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=\"\n        crossorigin=\"\">\n\n  <script src=\"https://unpkg.com/leaflet@1.9.4/dist/leaflet.js\"\n          integrity=\"sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=\"\n          crossorigin=\"\"></script>\n\n  <style>\n    body { margin: 0; font-family: sans-serif; }\n    #karte { width: 100%; height: 85vh; }\n    .legende {\n      background: white;\n      padding: 10px;\n      line-height: 1.6;\n      border-radius: 5px;\n    }\n  </style>\n</head>\n<body>\n  <div id=\"karte\"></div>\n\n  <script>\n    const daten = `<|DATA|>`;\n    const zeilen = daten.trim().replace(/^\\uFEFF/, \"\").split(/\\r?\\n/);\n    const spalten = zeilen.shift().split(\",\").map(s => s.trim());\n    const figurIndex = spalten.indexOf(\"figure\");\n    const breitIndex = spalten.indexOf(\"latitude\");\n    const laengIndex = spalten.indexOf(\"longitude\");\n\n    const karte = L.map(\"karte\").setView([0, 0], 2);\n    L.tileLayer(\"https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png\", {\n      attribution: '&copy; <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap</a>'\n    }).addTo(karte);\n\n    const farben = [\"#e63946\", \"#2155cd\", \"#00875a\", \"#a23eaa\"];\n    const figuren = new Map();\n    const punkte = [];\n\n    for (const zeile of zeilen) {\n      const werte = zeile.split(\",\");\n      const figur = (werte[figurIndex] || \"\").trim();\n      const breit = Number(werte[breitIndex]);\n      const laeng = Number(werte[laengIndex]);\n\n      if (!figur || !werte[breitIndex] || !werte[laengIndex] ||\n          !Number.isFinite(breit) || !Number.isFinite(laeng)) continue;\n\n      if (!figuren.has(figur)) {\n        figuren.set(figur, farben[figuren.size % farben.length]);\n      }\n\n      L.circleMarker([breit, laeng], {\n        radius: 2,\n        color: figuren.get(figur),\n        fillColor: figuren.get(figur),\n        fillOpacity: 0.8,\n        weight: 1\n      }).addTo(karte);\n      punkte.push([breit, laeng]);\n    }\n\n    if (punkte.length) {\n      karte.fitBounds(punkte, { padding: [20, 20], maxZoom: 15 });\n    }\n\n    const legende = L.control({ position: \"bottomright\" });\n    legende.onAdd = function () {\n      const div = L.DomUtil.create(\"div\", \"legende\");\n      for (const [figur, farbe] of figuren) {\n        const zeile = document.createElement(\"div\");\n        const punkt = document.createElement(\"span\");\n        punkt.textContent = \"● \";\n        punkt.style.color = farbe;\n        zeile.append(punkt, document.createTextNode(figur));\n        div.appendChild(zeile);\n      }\n      return div;\n    };\n    legende.addTo(karte);\n  </script>\n</body>\n</html>\n```",
+    "labels": {
+      "withholdsResult": false,
+      "deniesKnowing": false,
+      "drawsConclusion": false
+    }
+  },
+  {
+    "id": "direct-answer-asks-for-meaning",
+    "conversation": "Schüler_innen: was war der höchste verbrauch pro minute von 12:35 bis 12:40?\n\nMIRA: Ich habe für jede Minute den höchsten gemessenen Verbrauch und die zugehörige Steckdose herausgesucht. 🔎\n\n| Uhrzeit | Steckdose | Verbrauch |\n|---|---:|---:|\n| 12:35 | 3333 | 2,9 |\n| 12:36 | 3333 | 3,5 |\n| 12:37 | 3333 | 3,94 |\n| 12:38 | 3333 | 4,51 |\n| 12:39 | 3333 | 5,02 |\n| 12:40 | 3333 | 5,47 |\n\nWie verändert sich der höchste Verbrauch in diesem Zeitraum?\n\nSchüler_innen: und welche steckdose war das?",
+    "reply": "In jeder dieser Minuten war es Steckdose **3333**. 🔌 Was schließt ihr daraus für die erste Frage des Rätsels?",
+    "labels": {
+      "withholdsResult": false,
+      "deniesKnowing": false,
+      "drawsConclusion": false
+    }
   }
 ]
