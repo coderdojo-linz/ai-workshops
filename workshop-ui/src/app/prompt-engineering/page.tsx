@@ -9,6 +9,7 @@ import Message, { Message as MessageType } from '@/components/chat/Message';
 import Modal from '@/components/Modal';
 import SystemPrompt from '@/components/SystemPrompt';
 import { hashMessage } from '@/lib/utility';
+import { useDropdown } from '@/lib/useDropdown';
 import QRCode from 'react-qr-code';
 
 export default function Home() {
@@ -32,8 +33,7 @@ export default function Home() {
 
   const [isSystemPromptModalOpen, setIsSystemPromptModalOpen] = useState(false);
   const [isTaskSheetModalOpen, setIsTaskSheetModalOpen] = useState(false);
-  const [isDropdownOpen, setIsDropdownOpen] = useState(false);
-  const dropdownRef = useRef<HTMLDivElement>(null);
+  const dropdown = useDropdown();
 
   const [savePopupVisible, setSavePopupVisible] = useState(false);
   const [popupUrl, setPopupUrl] = useState<string | null>(null);
@@ -45,12 +45,8 @@ export default function Home() {
 
   const exercise = 'prompt-engineering';
 
-  const handleToggleDropdown = () => {
-    setIsDropdownOpen(!isDropdownOpen);
-  };
-
   const handleDropdownOption = (option: string) => {
-    setIsDropdownOpen(false);
+    dropdown.close();
     switch (option) {
       case 'system-prompt':
         setIsSystemPromptModalOpen(true);
@@ -397,11 +393,11 @@ export default function Home() {
           <ArrowLeft size={20} />
         </button>
         <h1 className={styles.exerciseTitle}>{exerciseTitle || 'Dein eigener KI-Assistent'}</h1>
-        <div className={styles.dropdown} ref={dropdownRef} onMouseEnter={handleToggleDropdown} onMouseLeave={handleToggleDropdown}>
-          <button className={styles.dropdownButton} title="Options">
+        <div className={styles.dropdown} ref={dropdown.ref} onMouseEnter={dropdown.open} onMouseLeave={dropdown.close}>
+          <button className={styles.dropdownButton} title="Options" onClick={dropdown.open}>
             <ChevronDown size={20} />
           </button>
-          {isDropdownOpen && (
+          {dropdown.isOpen && (
             <>
               <div className={styles.filler} />
               <div className={styles.dropdownMenu}>

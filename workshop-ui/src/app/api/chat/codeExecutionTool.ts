@@ -37,11 +37,26 @@ export const executePythonTool: FunctionTool = {
 The function takes a Python script, runs it, and captures all output that would normally go to the console
 (both stdout and stderr will be returned in separate fields). If the script generates files 
 (e.g. a PNG chart from matplotlib, a CSV export, etc.), it MUST save them into /mnt/data.
-Any files written there will be automatically exposed to the caller through public URLs, which the function 
-will return alongside the script output.`,
+The user automatically sees every image written there, so NEVER embed or link it in your answer.
+Any other files written there will be exposed through public URLs, which the function will return alongside the script output.`,
   parameters: z.toJSONSchema(executePythonParameters),
   strict: true,
 };
+
+const IMAGE_FILE = /\.(png|jpe?g|gif|svg|webp)$/i;
+
+/**
+ * Script result as the model gets it. The app shows images itself. If the model knew their URLs,
+ * it would embed them in its answer, and the user would see every chart twice.
+ */
+export function withoutImageUrls<T extends { resultFiles?: ResultFile[] }>(result: T) {
+  return {
+    ...result,
+    resultFiles: result.resultFiles?.map((file) => IMAGE_FILE.test(file.originalFileName)
+      ? { originalFileName: file.originalFileName, note: 'Already shown to the user. Do not embed or link it.' }
+      : file),
+  };
+}
 
 export async function executePython(script: string, filePaths: string[], instanceId?: string) {
   var dynamicSession = new DynamicSession(instanceId);

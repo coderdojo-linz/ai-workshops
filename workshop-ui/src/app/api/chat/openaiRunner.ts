@@ -1,6 +1,6 @@
 import OpenAI, { AzureOpenAI } from 'openai';
 import { trace, Span } from '@opentelemetry/api';
-import { ExecutePythonParameters, executePythonTool } from './codeExecutionTool';
+import { ExecutePythonParameters, executePythonTool, withoutImageUrls } from './codeExecutionTool';
 import { DefaultAzureCredential, getBearerTokenProvider } from '@azure/identity';
 import { ResponseCreateParams } from 'openai/resources/responses/responses.mjs';
 
@@ -98,7 +98,7 @@ export async function runOpenAI(message: string, instructions: string,
             input.push({
               type: 'function_call_output',
               call_id: currentFunctionCallId!,
-              output: JSON.stringify(result),
+              output: JSON.stringify(withoutImageUrls(result)),
             })
           }
           break;

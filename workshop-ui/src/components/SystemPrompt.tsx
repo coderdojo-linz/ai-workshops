@@ -8,6 +8,7 @@ import { getScriptContentFromChildren, hashString } from '@/lib/utility';
 import { Clipboard, ClipboardCheck } from 'lucide-react';
 import Callout from './Callout';
 import CodeHighlight from './CodeHighlight';
+import ExternalLink from './ExternalLink';
 
 interface SystemPromptProps {
   exerciseId: string;
@@ -27,6 +28,7 @@ export default function SystemPrompt({ exerciseId, type = 'system-prompt' }: Rea
   }
 
   const markdownComponents = useMemo(() => ({
+    a: ExternalLink,
     // eslint-disable-next-line react/no-unstable-nested-components
     code(props: any) {
       const { children } = props;
