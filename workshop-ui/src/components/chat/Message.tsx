@@ -10,6 +10,7 @@ import styles from "./Message.module.css"
 import { getOutputFromChildren, getScriptContentFromChildren, hashString } from "@/lib/utility";
 import Callout from "@/components/Callout";
 import CodeHighlight from "@/components/CodeHighlight";
+import ExternalLink from "@/components/ExternalLink";
 
 export type Message = TextMessage | HtmlMessage;
 
@@ -45,6 +46,7 @@ export default memo(function Message({
     }
 
     const markdownComponents = useMemo(() => ({
+        a: ExternalLink,
         code(props: any) {
             const { children, className } = props;
             const language = className?.includes('language-') ? className : '';
@@ -135,7 +137,6 @@ export default memo(function Message({
                     srcDoc={message.html}
                     className={styles.htmlFrame}
                     sandbox="allow-scripts allow-same-origin"
-                    style={{ width: '100%', minHeight: '200px', border: '1px solid #ccc', borderRadius: '4px' }}
                     title="HTML Content"
                 />
             ) : (

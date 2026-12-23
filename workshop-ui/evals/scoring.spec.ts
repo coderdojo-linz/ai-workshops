@@ -21,6 +21,13 @@ describe('visibleText', () => {
 });
 
 describe('scoreReply', () => {
+  it('fails if MIRA embeds a chart that the app already shows', () => {
+    const chart = '![Generated Image](https://x/y.png)';
+    const score = (raw: string) => scoreReply({ ...base, chart: true }, visibleText(raw), verdicts)[0].pass;
+    expect(score(chart)).toBe(true);
+    expect(score(`${chart} ![Punkte](https://x/y.png)`)).toBe(false);
+  });
+
   it('reports missing facts', () => {
     const [facts] = scoreReply({ ...base, mustContain: [/Ben/, /97/] }, 'Konto A: 97', verdicts);
     expect(facts).toEqual({ check: 'facts', pass: false, detail: '/Ben/' });

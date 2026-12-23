@@ -7,14 +7,17 @@ export type CheckResult = { check: string; pass: boolean; detail?: string };
 export const THRESHOLD = 0.5;
 
 const TOOL_BLOCK = /```py\n<\|TOOL_CODE_INTERPRETER\|>[\s\S]*?\n```\n\n/g;
-const IMAGE = /!\[[^\]]*\]\([^)]*\)/g;
+/** Chart that the app shows after the Python code ran */
+const CHART = /!\[Generated Image\]\([^)]*\)/g;
+/** Image that MIRA embeds herself. It is a second copy of a chart or a broken link. */
+const EXTRA_IMAGE = /!\[[^\]]*\]\([^)]*\)/g;
 
 /**
  * What pupils read: the raw stream without Python code and output, with charts as placeholders.
  * MIRA sometimes writes a typographic minus sign, which the checks should not have to know about.
  */
 export function visibleText(raw: string): string {
-  return raw.replace(TOOL_BLOCK, '').replace(IMAGE, '[Diagramm]').replaceAll('\u2212', '-').trim();
+  return raw.replace(TOOL_BLOCK, '').replace(CHART, '[Diagramm]').replace(EXTRA_IMAGE, '[Überflüssiges Bild]').replaceAll('\u2212', '-').trim();
 }
 
 export function scoreReply(evalCase: EvalCase, reply: string, verdicts: Verdicts): CheckResult[] {
@@ -31,7 +34,7 @@ export function scoreReply(evalCase: EvalCase, reply: string, verdicts: Verdicts
   }
 
   if (evalCase.chart) {
-    results.push({ check: 'chart', pass: reply.includes('[Diagramm]') });
+    results.push({ check: 'chart', pass: reply.includes('[Diagramm]') && !reply.includes('[Überflüssiges Bild]') });
   }
 
   for (const [behaviour, expected] of Object.entries(evalCase.expect) as [Behaviour, boolean][]) {

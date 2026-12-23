@@ -15,6 +15,7 @@ import styles from './page.module.css';
 import 'highlight.js/styles/github.css';
 import Message, { Message as MessageType } from '@/components/chat/Message';
 import { hashMessage } from '@/lib/utility';
+import { useDropdown } from '@/lib/useDropdown';
 
 export default function Home() {
   const params = useParams();
@@ -29,11 +30,10 @@ export default function Home() {
   const [welcomeMessageLoaded, setWelcomeMessageLoaded] = useState(false);
   const [isSystemPromptModalOpen, setIsSystemPromptModalOpen] = useState(false);
   const [isTaskSheetModalOpen, setIsTaskSheetModalOpen] = useState(false);
-  const [isDropdownOpen, setIsDropdownOpen] = useState(false);
+  const dropdown = useDropdown();
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const messagesContainerRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLTextAreaElement>(null);
-  const dropdownRef = useRef<HTMLDivElement>(null);
   const [isFirstCall, setIsFirstCall] = useState(true);
   const [responseId, setResponseId] = useState<string | undefined>(undefined);
   const [inputAreaHeight, setInputAreaHeight] = useState(150); // Initial height in pixels
@@ -284,12 +284,8 @@ export default function Home() {
     router.push('/');
   };
 
-  const handleToggleDropdown = () => {
-    setIsDropdownOpen(!isDropdownOpen);
-  };
-
   const handleDropdownOption = (option: string) => {
-    setIsDropdownOpen(false);
+    dropdown.close();
     switch (option) {
       case 'system-prompt':
         setIsSystemPromptModalOpen(true);
@@ -314,11 +310,11 @@ export default function Home() {
           <ArrowLeft size={20} />
         </button>
         <h1 className={styles.exerciseTitle}>{exerciseTitle}</h1>
-        <div className={styles.dropdown} ref={dropdownRef} onMouseEnter={handleToggleDropdown} onMouseLeave={handleToggleDropdown}>
-          <button className={styles.dropdownButton}>
+        <div className={styles.dropdown} ref={dropdown.ref} onMouseEnter={dropdown.open} onMouseLeave={dropdown.close}>
+          <button className={styles.dropdownButton} onClick={dropdown.open}>
             <ChevronDown size={20} />
           </button>
-          {isDropdownOpen && (
+          {dropdown.isOpen && (
             <>
               <div className={styles.filler} />
               <div className={styles.dropdownMenu}>

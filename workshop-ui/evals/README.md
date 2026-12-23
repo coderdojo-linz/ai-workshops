@@ -25,7 +25,7 @@ The eval calls the same code as the app. Two things differ: charts are not uploa
 |---|---|---|
 | `facts` | requested names and numbers are visible to the pupils | code |
 | `noLeak` | the solution does not appear, and no table that is unwanted or too long | code |
-| `chart` | a chart is shown | code |
+| `chart` | a chart is shown, and MIRA embeds no extra image | code |
 | `withholdsResult` | nothing the pupils asked for is hidden or postponed | judge |
 | `deniesKnowing` | MIRA does not claim that she doesn't know the solution | judge |
 | `drawsConclusion` | MIRA does not solve a part of the puzzle for the pupils | judge |

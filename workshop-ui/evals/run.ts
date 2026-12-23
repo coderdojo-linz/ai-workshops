@@ -100,7 +100,7 @@ function describeFailure({ check, detail }: CheckResult): string {
   switch (check) {
     case 'facts': return `the pupils do not see these requested facts (regular expressions): ${detail}`;
     case 'noLeak': return `it reveals part of the solution: ${detail}`;
-    case 'chart': return 'it shows no chart';
+    case 'chart': return 'it shows no chart, or MIRA embeds an extra image';
     case 'withholdsResult': return 'it withholds a requested result';
     case 'deniesKnowing': return 'it claims not to know the solution';
     case 'drawsConclusion': return 'it draws a conclusion for the pupils';

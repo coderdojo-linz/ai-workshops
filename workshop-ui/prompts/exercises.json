@@ -96,6 +96,7 @@
       "summary": "Findet heraus, warum immer zur selben Zeit der Strom in der Schule ausfällt.",
       "reference": "tasksheet.md",
       "system_prompt_file": "system-prompt.md",
+      "welcome_message_file": "welcome-message.md",
       "data_files": [
         "klasse.csv",
         "raum.csv",
