@@ -1,6 +1,4 @@
 import { NextRequest, NextResponse } from 'next/server';
-import fs from 'fs';
-import path from 'path';
 import { getAppSessionFromRequest, getChatSession, validateAppSession } from '@/lib/session';
 import { randomUUID } from 'crypto';
 import '@/lib/files';
@@ -9,6 +7,7 @@ import { getExerciseByNameWithResponse } from '@/lib/exercise-file-manager';
 import { executePython } from './codeExecutionTool';
 import { runOpenAI } from './openaiRunner';
 import { decrypt, encrypt } from '@/lib/encryption';
+import { buildSystemPrompt, getDataFilePaths, readWelcomeMessage } from '@/lib/chat-context';
 
 const tracer = trace.getTracer('ai-workshop-chat');
 
@@ -63,26 +62,13 @@ export async function POST(request: NextRequest) {
       } catch {}
     }
 
-    // Read system prompt
-    const systemPromptPath = path.join(process.cwd(), 'prompts', exerciseData.folder, exerciseData.system_prompt_file);
-    let systemPrompt = await fs.promises.readFile(systemPromptPath, { encoding: 'utf-8' });
-    systemPrompt += `\n\n# Verfügbare CSV-Dateien\n\nHier ist eine Liste der verfügbaren CSV-Dateien mit den jeweils ersten 5 Zeilen jeder Datei.
-Achtung! Die Dateien haben mehr Zeilen als hier gezeigt. Alle Dateien sind im Ordner /mnt/data abgelegt.\n\n<data-files>`;
-    for (const dataFile of exerciseData.data_files) {
-      systemPrompt += `<data-file fileName="/mnt/data/${dataFile}">\n`;
-      const dataFileContent = await fs.promises.readFile(path.join(process.cwd(), 'prompts', exerciseData.folder, dataFile), { encoding: 'utf-8' });
-      systemPrompt += `${dataFileContent.split('\n').slice(0, 5).join('\n')}\n`;
-      systemPrompt += `</data-file>\n\n`;
-    }
-    systemPrompt += `</data-files>\n\n`;
+    const systemPrompt = await buildSystemPrompt(exerciseData);
 
     return await tracer.startActiveSpan('generating_response', async (span: Span) => {
       // Create encoder outside the stream
       const encoder = new TextEncoder();
 
-      // Read Welcome Message
-      const welcomeMessagePath = exerciseData.welcome_message_file ? path.join(process.cwd(), 'prompts', exerciseData.folder, exerciseData.welcome_message_file) : undefined;
-      const welcomeMessage = welcomeMessagePath && fs.existsSync(welcomeMessagePath) ? await fs.promises.readFile(welcomeMessagePath, { encoding: 'utf-8' }) : undefined;
+      const welcomeMessage = await readWelcomeMessage(exerciseData);
 
       // Stream immediately as chunks arrive
       const stream = new ReadableStream({
@@ -101,7 +87,7 @@ Achtung! Die Dateien haben mehr Zeilen als hier gezeigt. Alle Dateien sind im Or
               async (script) => {
                 const result = await executePython(
                   script,
-                  exerciseData.data_files.map(f => path.join(process.cwd(), 'prompts', exerciseData.folder, f)),
+                  getDataFilePaths(exerciseData),
                   sessionId
                 );
                 return JSON.stringify(result);

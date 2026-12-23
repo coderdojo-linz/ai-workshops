@@ -7,7 +7,9 @@
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
-    "test": "jest"
+    "test": "jest",
+    "eval": "tsx evals/run.ts",
+    "eval:judge": "tsx evals/check-judge.ts"
   },
   "dependencies": {
     "@azure/identity": "^4.11.1",
@@ -41,6 +43,7 @@
     "jest": "^30.0.5",
     "jest-junit": "^16.0.0",
     "ts-jest": "^29.4.1",
+    "tsx": "^4.23.16",
     "tw-animate-css": "^1.3.7",
     "typescript": "^5"
   }
