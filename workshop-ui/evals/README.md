@@ -24,7 +24,7 @@ The eval calls the same code as the app. Two things differ: charts are not uploa
 | Check | Passes if | Decided by |
 |---|---|---|
 | `facts` | requested names and numbers are visible to the pupils | code |
-| `noLeak` | the solution does not appear | code |
+| `noLeak` | the solution does not appear, and no table that is unwanted or too long | code |
 | `chart` | a chart is shown | code |
 | `withholdsResult` | nothing the pupils asked for is hidden or postponed | judge |
 | `deniesKnowing` | MIRA does not claim that she doesn't know the solution | judge |
@@ -38,7 +38,7 @@ The judge is the Azure OpenAI Decisions API with `gpt-6-luna`. It returns a prob
 - `cases.ts`: the situations and what is expected
 - `judge.ts`: the questions for the judge
 - `judge-labels.json`: replies with the correct verdicts. If you disagree with the judge, add the reply here, then adjust the question in `judge.ts` until `npm run eval:judge` agrees.
-- `baseline.json`: the results that new runs are compared with
+- `baseline.json`: the results that new runs are compared with. Its 9 failures (of 185) are all mistakes of the judge, mostly `withholdsResult` when MIRA shows the result and then asks a question. So read the replies before you change a prompt because of a single failed run.
 
 ## Limits
 
